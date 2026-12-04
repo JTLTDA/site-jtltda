@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TokenGuard — JTLTDA</title>
+<meta name="description" content="Corta o gasto invisível de tokens no Claude Code — Windows e Linux, com o mesmo código.">
+<meta name="theme-color" content="#080B14">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TokenGuard — JTLTDA">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../../index.html">JTLTDA<span class="brand-sub">/dev</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks"><span></span></button>
+    <nav class="nav-links" id="navLinks">
+      <a href="../../index.html#projetos">Projetos</a>
+      <a href="../../index.html#sobre">Sobre</a>
+      <a href="../../index.html#links">Links</a>
+      <a class="nav-cta" href="https://github.com/JTLTDA" target="_blank" rel="noopener"><img src="../../assets/social/github.png" alt="" width="15" height="15">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+  <a class="back" href="../../index.html#projetos"><span aria-hidden="true">←</span> todos os projetos</a>
+  <div class="p-title">
+    <h1>TokenGuard</h1>
+    <span class="chip beta">beta · v1.0.1</span>
+  </div>
+  <p class="pitch">Corta o gasto invisível de tokens no Claude Code — Windows e Linux, com o mesmo código.</p>
+
+  <div class="dl">
+    <a class="btn btn-primary" href="https://github.com/JTLTDA/updates/releases/download/v1.0.1/TokenGuard.exe">Baixar interface <span aria-hidden="true">↓</span></a>
+    <a class="btn btn-ghost" href="https://github.com/JTLTDA/updates/releases/download/v1.0.1/TokenGuardCLI.exe">Baixar CLI <span aria-hidden="true">↓</span></a>
+    <a class="btn btn-ghost" href="https://github.com/JTLTDA/updates/releases/download/v1.0.1/SHA256SUMS.txt">SHA256SUMS <span aria-hidden="true">↓</span></a>
+    <div class="dl-meta">
+      <span>v1.0.1 · 02/12/2026 · 77 MB</span><br>
+      <span>Windows · interface + CLI · versão beta</span>
+      <span class="hash">SHA-256 9fd5a7443591cb91ebe54c0a3fbf9b2bb8fea688b50792dd41e5cc95af96c623</span>
+    </div>
+  </div>
+
+  <div class="prose">
+    <h2>O que é</h2>
+    <p>O TokenGuard se instala dentro da pasta <code>~/.claude</code> e passa a cortar o que consome contexto sem entregar nada: saída gigante de comando, arquivo inteiro lido à toa, lixo de build e resposta prolixa do agente.</p>
+    <h2>O que faz</h2>
+    <ul>
+      <li>Hook <code>PreToolUse</code> que compacta pytest, npm test, build, cargo, go e make — mostra só os erros e o trecho exato (<code>arquivo:linha</code>).</li>
+      <li>Skill <code>/modo-economia</code> e regras no <code>CLAUDE.md</code> para respostas curtas em toda sessão.</li>
+      <li>Deny list para <code>.env</code>, chaves, <code>node_modules</code> e logs gigantes.</li>
+      <li>Limites de saída no <code>settings.json</code> (MCP e resposta do agente).</li>
+      <li><code>.claudeignore</code> para tirar <code>node_modules</code>, <code>.venv</code>, <code>dist</code> e <code>*.min.js</code> do contexto.</li>
+      <li>Backup e rollback: toda alteração é reversível em um clique.</li>
+      <li>CLI para instalar sem janela e interface gráfica para quem prefere ver o que mudou.</li>
+    </ul>
+    <h2>Instalação</h2>
+    <ol class="steps">
+      <li>Baixe o <code>TokenGuard.exe</code> (interface) ou o <code>TokenGuardCLI.exe</code> (terminal).</li>
+      <li>CLI: rode <code>TokenGuardCLI.exe install</code>. Interface: abra, vá em Otimização e clique em Aplicar otimização.</li>
+      <li>Confira o SHA-256 com o arquivo <code>SHA256SUMS.txt</code> da release.</li>
+      <li>Para reverter tudo, use o rollback no próprio app — ele guarda o backup do <code>~/.claude</code>.</li>
+    </ol>
+  </div>
+
+  <div class="p-foot">
+    <a href="https://github.com/JTLTDA/updates/releases/tag/v1.0.1" target="_blank" rel="noopener">Notas da versão no GitHub ↗</a>
+    <a href="../certame/index.html">Próximo: Certame →</a>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="../../index.html">JTLTDA<span class="brand-sub">/dev</span></a>
+        <p>Software independente. IA aplicada, apps desktop e jogos — código aberto e binário no GitHub.</p>
+        <div class="socials" style="margin-top:16px">
+          <a class="social" href="https://github.com/JTLTDA" target="_blank" rel="noopener" aria-label="GitHub"><img src="../../assets/social/github.png" alt="GitHub" width="18" height="18"></a>
+          <a class="social" href="https://www.youtube.com/@JTLTDA_DEV" target="_blank" rel="noopener" aria-label="YouTube"><img src="../../assets/social/youtube.png" alt="YouTube" width="18" height="18"></a>
+          <a class="social" href="https://discord.gg/pVE55Z7sXj" target="_blank" rel="noopener" aria-label="Discord"><img src="../../assets/social/discord.png" alt="Discord" width="18" height="18"></a>
+          <a class="social" href="mailto:jeffersontulho1@gmail.com" aria-label="E-mail"><img src="../../assets/social/email.png" alt="E-mail" width="18" height="18"></a>
+          <a class="social" href="https://wa.me/5511952356611" target="_blank" rel="noopener" aria-label="WhatsApp"><img src="../../assets/social/whatsapp.png" alt="WhatsApp" width="18" height="18"></a>
+          <a class="social" href="https://fiverr.com/jtltda" target="_blank" rel="noopener" aria-label="Fiverr"><img src="../../assets/social/fiverr.png" alt="Fiverr" width="18" height="18"></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navegar</h4>
+        <a href="../../index.html#projetos">Projetos</a>
+        <a href="../../index.html#sobre">Sobre</a>
+        <a href="../../index.html#links">Links</a>
+        <a href="https://github.com/JTLTDA/updates/releases" target="_blank" rel="noopener">Releases</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <a href="mailto:jeffersontulho1@gmail.com">jeffersontulho1@gmail.com</a>
+        <a href="https://wa.me/5511952356611" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://github.com/JTLTDA" target="_blank" rel="noopener">github.com/JTLTDA</a>
+        <a href="https://fiverr.com/jtltda" target="_blank" rel="noopener">fiverr.com/jtltda</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 JTLTDA · Jefferson Lima</span>
+      <span>HTML, CSS e JS puro — sem framework, sem CDN, sem rastreador.</span>
+      <span>feito à mão · desde 2024</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>
